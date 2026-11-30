@@ -6,7 +6,7 @@
 
 Moki & Julio · version 2.1 (2026-09-27)
 
-**Read** [TECHNICAL.md](TECHNICAL.md) · **Open questions** [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) · **Changes** [CHANGES_v2.1.md](CHANGES_v2.1.md)
+**Read** [TECHNICAL.md](TECHNICAL.md) · **PDF** [paper.pdf](paper.pdf) · **Open questions** [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) · **Changes** [CHANGES_v2.1.md](CHANGES_v2.1.md)
 
 ## In plain words
 
