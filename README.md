@@ -10,29 +10,38 @@ Moki & Julio · version 2.1 (2026-09-27)
 
 ## In plain words
 
-The Kinect is a depth camera made for the Xbox 360. Point it at a room and every pixel comes back with a distance in
-millimetres. We took one unit and measured it the way a lab measures an instrument: every claim has the script that
-produced it, its number and its status.
+**The big question.** The Kinect is a depth camera made for the Xbox 360: every pixel comes back with a distance in
+millimetres. We measured one unit the way a lab measures an instrument, starting with a plain question. How many
+different distances can it actually report?
 
-The first question was plain. How many different distances can it actually report? If it measured smoothly, the answer
-would be "as many as there are millimetres". It is not. Between 1 and 4 m this unit can report **259** values, and in the
-software's 0.8-4 m window, **345**. In the standard depth stream, no capture, warm or cold, has produced a value outside
-one published table.
-
-![](brand/icon-picture.svg) **The idea in one picture.** **A ladder leaning into the room.** The sensor can only stand on a rung, never between two. At 1 m
-the rungs are about 3 mm apart; at 3 m they are about 26 mm apart. So far objects get coarser readings.
-**Where the picture breaks.** A real ladder has evenly spaced rungs, and this one's rungs are evenly spaced in *one over the
-distance*, not in distance. And a pixel does not stand still on its rung: noise can make it hop to the next one.
+**The picture.** The thumb-jump trick. Hold up a thumb and wink one eye, then the other: a near thumb jumps a lot
+against the background, a far one only a little. The Kinect judges distance the same way, from how far its projected
+infrared dots shift sideways, but it counts the shift in whole steps of an eighth of a pixel. So near distances come out
+fine and far ones coarse: the allowed distances, the rungs below, are about 3 mm apart at 1 m and 26 mm apart at 3 m.
+**Where the picture breaks.** The Kinect compares its dots with a stored picture of the pattern, not with a second eye.
+And noise can make a pixel hop to the next rung.
 
 ![The Kinect depth ladder: the sensor reports only fixed rungs, which get further apart with distance](brand/hero-kinect-ladder.svg)
 
-What else we found. Microsoft's software and the open-source drivers use the same table but sit **half a rung apart**.
-That offers a mechanism for a driver difference first reported in 2015 (it matches the gap seen on this model). "The noise" is really three kinds of pixel, and about **1 %**
-of them carry **95 %** of the noise. The sensor drifts by **+8.2 mm** in its first 6 minutes of warming up at 2.5 m.
+**The surprise.** Between 1 and 4 m this unit can report only **259** values (**345** in the 0.8-4 m window of
+the maker's own software), and a formula that the chip maker, PrimeSense, published in its driver code lists every one, with nothing
+fitted. The count was first reported by the Byte Kitchen blog (M. Drossaers, 2014); the law behind the widening gaps is
+textbook (Khoshelham & Oude Elberink 2012).
 
-Why it matters: if you measure with a Kinect, you now know which numbers are possible, which pixels to distrust, and why
-averaging many frames helps less than you would hope. The count itself was first reported in 2014 (credited below); what
-we add is the exact formula match, the driver phase, the noise split and a map of what this hardware can and cannot do.
+**What was missing.** In our checks for version 2.1 (2026-09-27) we found no earlier work matching the software's
+values to that formula exactly, or splitting the noise into kinds of pixel.
+
+**Where we are.** All 266 values this unit reported (863-3975 mm) sit on the formula's rungs, with no extras predicted;
+no capture, warm or cold, has produced a value off the table in the standard depth stream. The open-source drivers use
+the same rungs shifted **half a rung**, which offers a mechanism for a difference between the two kinds of software
+first reported in 2015 (it matches the gap seen on this model). One Xbox 360 unit, one computer, one operator, not independently replicated; AI-assisted; full
+limits below.
+
+**Why it matters.** If you measure with a Kinect, you now know which numbers are possible, which pixels to distrust
+(about **1 %** of them carry **95 %** of the noise), and why averaging many frames helps less than you would hope.
+
+**If you want to build on this.** No Kinect needed: step 1 of "Reproduce and reuse" re-checks the formula match in
+seconds and prints `VERDICT: EXACT CLOSURE`.
 
 ## At a glance
 
@@ -45,6 +54,9 @@ we add is the exact formula match, the driver phase, the noise split and a map o
   median range of 2.9 m. Range alone predicts per-pixel sigma as z^1.80 (R² 0.574).
 - **Temporal correlation (QUALIFIED).** Raw integrated correlation time 2.74 s, mostly slow drift; detrended autocorrelation ~0.15 at
   lags 1-8, gone by ~3 s. Averaging gain ~1.8x at N = 180 frames, not the square root of N.
+- **Warm-up drift (HOLDS for this unit's curve; cause OPEN; prior art credited).** +8.2 mm over the first 6 minutes at
+  2.5 m, settling to ~0.02 mm/min after about an hour, with one unexplained ~4 mm excursion; air draft, a published cause,
+  was not controlled (`drift.py`, `warmup.py`).
 - **The SDK calibration blob** (documented calls only): 12,604 bytes containing the 118-byte PrimeSense registration
   block; used for depth-to-colour registration only. SDK 3-D coordinates use one nominal pinhole, f = 571.2653 px.
 - **Capabilities on an Xbox 360 unit:** 13 of 28 stream/resolution pairs open; near mode, projector-off and colour-camera
