@@ -10,38 +10,47 @@ Moki & Julio · version 2.1 (2026-09-27)
 
 ## In plain words
 
-**The big question.** The Kinect is a depth camera made for the Xbox 360: every pixel comes back with a distance in
+**The question.** The Kinect is a depth camera made for the Xbox 360: every pixel comes back with a distance in
 millimetres. We measured one unit the way a lab measures an instrument, starting with a plain question. How many
 different distances can it actually report?
 
-**The picture.** The thumb-jump trick. Hold up a thumb and wink one eye, then the other: a near thumb jumps a lot
+**The analogy.** The thumb-jump trick. Hold up a thumb and wink one eye, then the other: a near thumb jumps a lot
 against the background, a far one only a little. The Kinect judges distance the same way, from how far its projected
-infrared dots shift sideways, but it counts the shift in whole steps of an eighth of a pixel. So near distances come out
-fine and far ones coarse: the allowed distances, the rungs below, are about 3 mm apart at 1 m and 26 mm apart at 3 m.
-**Where the picture breaks.** The Kinect compares its dots with a stored picture of the pattern, not with a second eye.
-And noise can make a pixel hop to the next rung.
+infrared dots shift sideways, but it counts the shift in whole steps of an eighth of a pixel. A far thumb barely
+moves, so one whole step of shift covers a big change in distance: near distances come out fine and far ones coarse,
+and the allowed distances, the rungs of a ladder, are about 3 mm apart at 1 m and 26 mm apart at 3 m. Where the
+picture breaks: the Kinect compares its dots with a stored picture of the pattern, not with a second eye. And noise can
+make a pixel hop to the next rung.
 
-![The Kinect depth ladder: the sensor reports only fixed rungs, which get further apart with distance](brand/hero-kinect-ladder.svg)
+**The surprise.** Between 1 and 4 m this unit can report only **259** values (**345** in the 0.8-4 m window of the
+maker's own software), and a formula that the chip maker, PrimeSense, published in its driver code lists every one,
+with nothing fitted. The count was first reported by the Byte Kitchen blog (M. Drossaers, 2014); the law behind the
+widening gaps is textbook (Khoshelham & Oude Elberink 2012).
 
-**The surprise.** Between 1 and 4 m this unit can report only **259** values (**345** in the 0.8-4 m window of
-the maker's own software), and a formula that the chip maker, PrimeSense, published in its driver code lists every one, with nothing
-fitted. The count was first reported by the Byte Kitchen blog (M. Drossaers, 2014); the law behind the widening gaps is
-textbook (Khoshelham & Oude Elberink 2012).
-
-**What was missing.** In our checks for version 2.1 (2026-09-27) we found no earlier work matching the software's
+**What nobody knew.** In our checks for version 2.1 (2026-09-27) we found no earlier work matching the software's
 values to that formula exactly, or splitting the noise into kinds of pixel.
 
 **Where we are.** All 266 values this unit reported (863-3975 mm) sit on the formula's rungs, with no extras predicted;
 no capture, warm or cold, has produced a value off the table in the standard depth stream. The open-source drivers use
 the same rungs shifted **half a rung**, which offers a mechanism for a difference between the two kinds of software
-first reported in 2015 (it matches the gap seen on this model). One Xbox 360 unit, one computer, one operator, not independently replicated; AI-assisted; full
-limits below.
+first reported in 2015 (it matches the gap seen on this model). One Xbox 360 unit, one computer, one operator, not
+independently replicated. What did not hold: version 2.1 withdrew two earlier claims ("a cold sensor manufactures extra
+levels", which was scene coverage, and a "-3.4 %" scale error, which came from wrong tape numbers on the reference
+box), and the sideways scale check ended NO VERDICT by the rule fixed in advance. Full limits below.
 
 **Why it matters.** If you measure with a Kinect, you now know which numbers are possible, which pixels to distrust
-(about **1 %** of them carry **95 %** of the noise), and why averaging many frames helps less than you would hope.
+(about **1 %** of them carry **95 %** of the noise), and why averaging many frames helps less than you would hope
+(about 1.8 times better after 180 frames, not the square root of 180).
 
-**If you want to build on this.** No Kinect needed: step 1 of "Reproduce and reuse" re-checks the formula match in
-seconds and prints `VERDICT: EXACT CLOSURE`.
+**Magic-trick line.** A game camera that seems to report any distance in millimetres can only ever say one of 259
+numbers between 1 and 4 m, and its chip maker's published formula lists every one in advance.
+
+**Ceiling line.** One unit, one computer, one operator. Why the readings drift while the sensor warms up, the
+extended-depth values that seem to wrap round, and what sets the highest value the infrared camera ever reports are open.
+If you want to build on this: no Kinect needed; step 1 of "Reproduce and reuse" re-checks the formula match in seconds and prints
+`VERDICT: EXACT CLOSURE`.
+
+![The Kinect depth ladder: the sensor reports only fixed rungs, which get further apart with distance](brand/hero-kinect-ladder.svg)
 
 ## At a glance
 
