@@ -545,8 +545,8 @@ See `CITATION.cff`. Licence: MIT (`LICENSE`), except the ported libfreenect sect
 ## Other work by Moki & Julio
 
 - [moki-julio-wifi-ris-cell](https://github.com/Hashirama1337s/moki-julio-wifi-ris-cell): One 1-bit reconfigurable-intelligent-surface cell covering the 2.4 GHz and 5-7 GHz Wi-Fi bands with one switch state (simulation study, Palace FEM) ([doi:10.5281/zenodo.23165406](https://doi.org/10.5281/zenodo.23165406))
-- [rikitake-chaos](https://github.com/Hashirama1337s/rikitake-chaos): Computer-assisted proof that Rikitake's two-disc dynamo (1958) is chaotic ([doi:10.5281/zenodo.23041182](https://doi.org/10.5281/zenodo.23041182))
-- [szilassi-12](https://github.com/Hashirama1337s/szilassi-12): No symmetric 12-face Szilassi polyhedron: a computer-assisted proof with DRAT certificates ([doi:10.5281/zenodo.23003257](https://doi.org/10.5281/zenodo.23003257))
+- [rikitake-chaos](https://github.com/Hashirama1337s/rikitake-chaos): Proof that Rikitake's two-disc dynamo (1958) is chaotic ([doi:10.5281/zenodo.23041182](https://doi.org/10.5281/zenodo.23041182))
+- [szilassi-12](https://github.com/Hashirama1337s/szilassi-12): No symmetric 12-face Szilassi polyhedron: a proof with DRAT certificates ([doi:10.5281/zenodo.23003257](https://doi.org/10.5281/zenodo.23003257))
 - [moki-julio-circle-packing](https://github.com/Hashirama1337s/moki-julio-circle-packing): 6,071 new best-known packings of equal circles, spheres and hyperspheres, each verified by two independent exact checkers ([doi:10.5281/zenodo.22981305](https://doi.org/10.5281/zenodo.22981305))
 
 All projects: [github.com/Hashirama1337s](https://github.com/Hashirama1337s)
