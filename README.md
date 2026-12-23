@@ -2,6 +2,8 @@
 
 **Our Xbox 360 Kinect cannot report just any distance: between 1 and 4 metres it has exactly 259 possible answers, and a formula its chip maker published lists every one of them, with nothing fitted.**
 
+![What a Kinect can say: Between 1 and 4 metres, our Kinect cannot report just any distance. 259 distances, and nothing in between.](brand/header.svg)
+
 [![DOI 10.5281/zenodo.22984914](brand/doi.svg)](https://doi.org/10.5281/zenodo.22984914) ![Licence: code MIT](brand/licence.svg) [![Moki & Julio lab map](brand/lab.svg)](https://github.com/Hashirama1337s)
 
 Moki & Julio · version 2.1 (2026-09-27)

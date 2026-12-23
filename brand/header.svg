@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="230" viewBox="0 0 840 230" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="What a Kinect can say: Between 1 and 4 metres, our Kinect cannot report just any distance. 259 distances, and nothing in between.">
+<title>What a Kinect can say: Between 1 and 4 metres, our Kinect cannot report just any distance. 259 distances, and nothing in between.</title>
+<rect x="1" y="1" width="838" height="228" rx="16" fill="#1c2026" stroke="#39ff14" stroke-opacity="0.45"/>
+<rect x="1" y="22" width="5" height="186" rx="2.5" fill="#39ff14"/>
+<text x="36" y="42" font-size="13" font-weight="600" letter-spacing="0.8" fill="#39ff14">MEASURING REAL DEVICES</text>
+<text x="36" y="86" font-size="36" font-weight="700" fill="#e8edf2">What a Kinect can say</text>
+<text x="36" y="119" font-size="18" fill="#c9d1d9">Between 1 and 4 metres, our Kinect</text>
+<text x="36" y="143" font-size="18" fill="#c9d1d9">cannot report just any distance.</text>
+<text x="36" y="185" font-size="30" font-weight="700" fill="#39ff14">259 distances</text>
+<text x="36" y="209" font-size="14.5" fill="#9aa4ae">and nothing in between</text>
+<g transform="translate(596 22) scale(2)"><rect x="4" y="34" width="24" height="24" rx="4" fill="none" stroke="#c9d1d9" stroke-width="2"/><circle cx="16.0" cy="46.0" r="5" fill="none" stroke="#39ff14" stroke-width="2"/><path d="M38 38 V54" fill="none" stroke="#39ff14" stroke-width="2" /><path d="M46 34 V58" fill="none" stroke="#39ff14" stroke-width="2" /><path d="M55 29 V63" fill="none" stroke="#39ff14" stroke-width="2" /><path d="M66 23 V69" fill="none" stroke="#39ff14" stroke-width="2" /><path d="M79 16 V76" fill="none" stroke="#39ff14" stroke-width="2" /><path d="M94 8 V84" fill="none" stroke="#39ff14" stroke-width="2" /></g>
+</svg>
