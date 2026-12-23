@@ -148,7 +148,7 @@ probe ID, the script you ran (or its hash), the numbers it produced and your sen
   together. Write down both models' predicted colour edge before the capture.
 - **Bar.** **SDK-RIGHT** if the colour edge is within ±0.7 px of the SDK map at both distances; **FORMULA-RIGHT** if within ±0.7 px of
   the unclamped formula; otherwise report the numbers.
-- **Value / prior-art risk.** HIGH: if the formula wins, SDK colour registration past 2 m is off by 2–3+ px on every v1. / LOW (no prior
+- **Value / prior-art risk.** HIGH: if the formula is right, SDK colour registration past 2 m is off by 2–3+ px on every v1. / LOW (no prior
   work found on the SDK blob; run a separate check on the clamp itself).
 - **Setup.** session (a far-wall session of about 45 min, shared with DEP-3 and IR-12) · no system change · `decode_stage2.py`,
   `decode_stage3.py`.
@@ -286,7 +286,7 @@ probe ID, the script you ran (or its hash), the numbers it produced and your sen
 - **Public.** SDK 1.8 header `NuiImageCamera.h`: the resolution list only.
 - **Probe.** 640 → 320 → 80 → 640 on a static scene, 40 frames each. Test 320-decimation offsets (s = 4), block modes and mirrored
   offsets.
-- **Bar.** As fixed in `atlas/resolution_probe.py`: a candidate wins at ≥ 0.9 × the ceiling and ≥ 10 points over the runner-up.
+- **Bar.** As fixed in `atlas/resolution_probe.py`: a candidate is accepted at ≥ 0.9 × the ceiling and ≥ 10 points over the next best.
 - **Value / prior-art risk.** LOW. / LOW.
 - **Setup.** none (~2 min) · no system change · `atlas/resolution_probe.py`.
 
