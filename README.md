@@ -12,6 +12,25 @@ Moki & Julio · version 2.1 (2026-09-27)
 
 ## In plain words
 
+**The question.** The Kinect is a depth camera made for the Xbox 360. Every pixel comes back with a distance in millimetres. We measured one the way a lab measures an instrument, starting with a plain question: how many different distances can it actually report?
+
+**The analogy.** Hold up a thumb and wink one eye, then the other. A near thumb jumps a lot, and a far one barely moves. The Kinect judges distance in the same way, but it counts the jump in whole steps. So near distances come out fine and far ones coarse: about 3 mm apart at 1 metre, and 26 mm apart at 3 metres.
+
+**The surprise.** Between 1 and 4 metres ours can report only 259 values. A formula the chip maker published lists every one, with nothing fitted. The Byte Kitchen blog had already counted 345 values over a slightly wider range in 2014.
+
+**What nobody knew.** In our dated checks, we found no earlier work that matched the values to the formula exactly, or sorted the noisy pixels into kinds.
+
+**Where we are.** All 266 values in our test capture, from 863 to 3,975 mm, sit exactly on the formula. Several of our own earlier claims were withdrawn or corrected, and they are listed. This is one unit, one computer and one operator. Not yet reviewed by a human expert.
+
+**Why it matters.** If you measure with a Kinect, you now know which numbers are possible and which pixels to distrust: at about 3 metres, some 1 percent of them carry 95 percent of the noise.
+
+**Magic-trick line.** Between 1 and 4 metres, a camera that seems to report any distance can only ever say one of 259 numbers.
+
+**Ceiling line.** One unit only. Why its readings drift while it warms up is still open.
+
+<details>
+<summary><b>The longer story: credits, exact numbers and every miss</b></summary>
+
 **The question.** The Kinect is a depth camera made for the Xbox 360: every pixel comes back with a distance in
 millimetres. We measured one unit the way a lab measures an instrument, starting with a plain question. How many
 different distances can it actually report?
@@ -32,7 +51,7 @@ widening gaps is textbook (Khoshelham & Oude Elberink 2012).
 **What nobody knew.** In our checks for version 2.1 (2026-09-27) we found no earlier work matching the software's
 values to that formula exactly, or splitting the noise into kinds of pixel.
 
-**Where we are.** All 266 values this unit reported (863-3975 mm) sit on the formula's rungs, with no extras predicted;
+**Where we are.** All 266 values in our test capture (863-3975 mm) sit on the formula's rungs, with no extras predicted;
 no capture, warm or cold, has produced a value off the table in the standard depth stream. The open-source drivers use
 the same rungs shifted **half a rung**, which offers a mechanism for a difference between the two kinds of software
 first reported in 2015 (it matches the gap seen on this model). One Xbox 360 unit, one computer, one operator, not
@@ -49,6 +68,9 @@ numbers between 1 and 4 m, and its chip maker's published formula lists every on
 
 **Ceiling line.** One unit, one computer, one operator. Why the readings drift while the sensor warms up, the
 extended-depth values that seem to wrap round, and what sets the highest value the infrared camera ever reports are open.
+
+</details>
+
 If you want to build on this: no Kinect needed; step 1 of "Reproduce and reuse" re-checks the formula match in seconds and prints
 `VERDICT: EXACT CLOSURE`.
 
